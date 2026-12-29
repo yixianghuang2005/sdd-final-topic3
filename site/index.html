@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#f7f7fe">
+<meta name="description" content="用同一段校園經歷，比較六種自傳寫法和三條具體修改建議。離線示範，不上傳原文。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%235344c7'/%3E%3Cpath fill='white' d='M7 27L17 10l16-3-4 16-17 10 8-9a4 4 0 1 0-3-3Z'/%3E%3C/svg%3E">
+<title>拾語｜AI 自傳修飾小幫手</title>
+<style>
+:root{--ink:#24223f;--sub:#666580;--primary:#5746c5;--deep:#4431a6;--line:#e6e5f1;--lavender:#f1efff;--white:#fff;--error:#ad334e;--gutter:clamp(18px,4vw,56px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;background:radial-gradient(ellipse 56% 49% at 76% 16%,#eae7ff 0%,transparent 90%),linear-gradient(165deg,#fafaff 0%,#f4f5fc 58%,#f9f9fc 100%);min-height:100vh}
+svg{display:block;flex:none}
+.lib{width:0;height:0;position:absolute;overflow:hidden}
+.i{width:1.18em;height:1.18em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
+button,select,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{background:none;border:0;padding:0;white-space:nowrap}
+button:disabled{opacity:.4;cursor:default}
+button,select,.writing{transition:background-color .16s,box-shadow .16s,border-color .16s,transform .15s}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #8470ef;outline-offset:3px}
+button:active:not(:disabled){transform:translateY(1px)}
+h1,h2,h3,p,ol{margin:0}
+[hidden]{display:none!important}
+.wrap{width:min(1120px,100% - var(--gutter)*2);margin-inline:auto}
+.row,.btn{display:flex;align-items:center}
+.between{justify-content:space-between}
+.btn{gap:7px;justify-content:center;border-radius:10px;font-size:14px;font-weight:600}
+header{background:rgba(255,255,255,.88);border-bottom:1px solid #eae9f5}
+.nav{min-height:72px;gap:14px}
+.brand{gap:11px}
+.logo{width:38px;height:38px;filter:drop-shadow(0 3px 5px #5745b323)}
+.wordmark{font-size:22px;font-weight:800;letter-spacing:.09em}
+.product{border-left:1px solid #d7d6e4;padding-left:14px;font-size:14px;font-weight:600;color:#54526c}
+.actions{gap:24px}
+.mode{gap:8px;font-size:13px;color:#59507c;background:#f3f1fc;padding:5px 13px;border-radius:24px;white-space:nowrap}
+.mode:before{content:"";width:7px;height:7px;background:#8368d8;border-radius:50%}
+.help{min-height:38px;color:#514f6b}
+.help:hover,.text-btn:not(:disabled):hover{color:var(--deep)}
+.hero{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:clamp(158px,20vh,198px);padding-block:28px;isolation:isolate}
+.hero-art{width:33%;max-width:375px;height:auto;position:absolute;right:2%;z-index:-1}
+h1{font-size:clamp(34px,3.4vw,46px);letter-spacing:.022em;line-height:1.4;font-weight:800}
+h1 span{position:relative;color:var(--primary);display:inline-block}
+.underline{position:absolute;bottom:-3px;left:0;width:100%;height:10px;z-index:-1}
+.lead{margin-top:14px;color:var(--sub);font-size:16px;letter-spacing:.012em}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.panel{background:var(--white);border-radius:21px;border:1px solid #e7e6f2;box-shadow:0 9px 26px #36317508,0 2px 4px #36317505;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.pad{padding:24px 27px 26px}
+.panel-head{min-height:36px;gap:8px}
+.title{gap:10px;color:var(--primary)}
+.title .i{width:22px;height:22px;stroke-width:1.9}
+h2{font-size:19px;color:var(--ink);font-weight:700;letter-spacing:.03em}
+.tools{gap:8px}
+.text-btn{color:var(--primary);min-height:34px;font-size:14px;font-weight:600}
+.fill{padding:5px 11px;background:var(--lavender);color:#5645b4}
+.fill:hover{background:#e5e0ff}
+.clear{color:var(--sub);padding:6px 7px}
+.clear:hover:not(:disabled){background:#f2f3f8}
+.writing{display:flex;flex-direction:column;flex:1;min-height:clamp(210px,29.5vh,292px);border:1px solid #dad9e7;border-radius:13px;margin-top:18px;background:#fdfdff;overflow:hidden}
+.writing:focus-within{border-color:#8776df;box-shadow:0 0 0 3px #efedff;background:white}
+.writing.invalid{border-color:#cf6c80;box-shadow:0 0 0 2px #fff0f3}
+textarea{display:block;border:0;background:transparent;outline:none;width:100%;flex:1;padding:16px 17px 10px;resize:none;min-height:150px;line-height:1.9;letter-spacing:.018em}
+textarea::placeholder{color:#86869b;opacity:1}
+.counter{padding:7px 16px 13px;gap:8px;color:var(--sub);font-size:13px;font-variant-numeric:tabular-nums}
+.counter strong{font-size:14px;color:var(--primary);font-weight:650}
+.counter .over strong,.error{color:var(--error)}
+.error{font-size:14px;margin-top:8px}
+.tone{margin:20px 0 18px}
+.tone-top{margin-bottom:8px;gap:8px}
+.tone label{font-size:15px;font-weight:650}
+#toneHint{font-size:13px;color:var(--sub);text-align:right}
+.choice{position:relative}
+select{width:100%;height:46px;appearance:none;-webkit-appearance:none;display:block;background:#fff;border:1px solid #dad9e7;border-radius:11px;padding:0 42px 0 43px;font-weight:500}
+select:hover{border-color:#a597eb}
+.choice>.i{position:absolute;pointer-events:none;top:50%;transform:translateY(-50%)}
+.choice>.tone-icon{left:15px;color:var(--primary)}
+.choice>.down{right:15px;color:var(--sub)}
+.run{width:100%;height:50px;font-size:16px;font-weight:650;gap:10px;background:#5948ca;color:white;border-radius:12px;box-shadow:0 4px 10px #4835ad27}
+.run .i{width:21px;height:21px}
+.run:hover{background:#4a3ab5;box-shadow:0 5px 15px #4835ad32}
+.right-head{padding:24px 27px 18px;border-bottom:1px solid #f0eff8}
+#copy{padding:5px 9px}
+#copy:hover{background:var(--lavender)}
+.empty{display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;flex:1;padding:22px 22px 48px;background:radial-gradient(ellipse 52% 50% at 50% 46%,#f6f5ff 0%,#fff 98%)}
+.paper-art{width:185px;height:auto;margin-bottom:15px}
+.empty h3{font-size:18px;font-weight:650;color:#43415d;letter-spacing:.025em}
+.empty p{max-width:310px;margin:9px auto 0;font-size:14px;color:var(--sub);line-height:1.85}
+.example-link{display:inline-flex;align-items:center;gap:5px;color:var(--primary);border-bottom:1px solid transparent;margin-top:14px;font-weight:600;font-size:14px}
+.example-link:hover{border-color:var(--primary)}
+.result{padding:19px 27px 22px;outline:none}
+.result-meta{gap:10px;font-size:13px;color:var(--sub)}
+.tag{font-weight:600;color:#5945b2;padding:3px 10px;background:var(--lavender);border-radius:7px}
+#notice{margin:12px 0;font-size:14px;line-height:1.7;color:#755120;background:#fffae9;padding:9px 12px;border-radius:9px}
+#bodyText,.source p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.9;margin-top:12px}
+.source{margin-top:9px;font-size:14px;color:var(--sub)}
+.source summary{width:fit-content;cursor:pointer;color:var(--primary)}
+.source p{font-size:14px;margin:7px 0}
+.review{font-size:13px;color:var(--sub);margin-top:10px}
+.advice{border-top:1px solid var(--line);padding-top:16px;margin-top:17px}
+.advice h3{font-size:16px;gap:7px}
+.advice h3 .i{color:var(--primary)}
+.advice ol{padding:0;list-style:none;counter-reset:tip;font-size:14px;line-height:1.75;color:#494762}
+.advice li{margin-top:10px;display:flex;gap:10px;counter-increment:tip}
+.advice li:before{content:counter(tip);font-size:12px;color:var(--primary);background:var(--lavender);width:21px;height:21px;flex:none;text-align:center;line-height:21px;border-radius:7px;font-weight:700;margin-top:2px}
+footer{color:#6d6b85;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:22px 4px 30px}
+footer .row{gap:6px}
+footer .i{width:16px;height:16px}
+footer .stamp{font-size:12px;letter-spacing:.06em}
+dialog{color:var(--ink);width:min(440px,92vw);border:1px solid var(--line);padding:26px;border-radius:20px;box-shadow:0 16px 80px #24125626}
+dialog::backdrop{background:#201b4259}
+dialog h2{font-size:21px}
+dialog p{color:#58576e;font-size:15px;line-height:1.85;margin:14px 0 21px}
+dialog ol{padding-left:22px;font-size:15px;line-height:1.8}
+dialog li{margin-top:8px}
+dialog strong{color:var(--primary)}
+.dialog-btns{gap:14px}
+.dialog-btns button{flex:1;min-height:44px;font-size:15px}
+.cancel{background:#f2f1f8}
+.sr-only{position:absolute;white-space:nowrap;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:980px){.wrap{width:calc(100% - 46px)}.desk{gap:16px}.pad{padding:21px}.right-head{padding:21px 21px 18px}.result{padding:18px 21px}.actions{gap:17px}.hero-art{width:29%;right:0}.lead{font-size:15px}}
+@media(max-width:790px){.wrap{max-width:620px;width:calc(100% - 36px)}.desk{grid-template-columns:1fr}.nav{min-height:65px;gap:8px}.brand{gap:7px}.actions{gap:8px}.product{font-size:13px;padding-left:8px}.wordmark{font-size:20px}.logo{width:33px;height:33px}.help{min-width:35px}.help span{display:none}.help .i{width:21px;height:21px}.hero{min-height:auto;padding:26px 0}.hero-art{width:31%;right:0;top:8px}.lead{max-width:76%;margin-top:12px;font-size:14px}.writing{min-height:194px}.empty{min-height:282px;padding:20px 24px 28px}.paper-art{width:136px;margin-bottom:12px}.result{scroll-margin-top:14px}.stamp{display:none}footer{justify-content:center}.tone{margin:17px 0}}
+@media(max-width:560px){.nav{min-height:62px}.wrap{width:calc(100% - 28px)}.product{display:none}.mode{font-size:12px;gap:6px;padding:4px 9px}.actions{gap:5px}h1{font-size:clamp(23px,6.35vw,33px);line-height:1.5;letter-spacing:0}.hero{padding:22px 3px 20px}.lead{max-width:100%;letter-spacing:0;margin-top:10px}.hero-art{width:27%;right:-2%;top:4px}.hero-art>path:first-of-type{display:none}.lead{text-wrap:balance}.lead span{display:inline-block}.panel{border-radius:17px}.pad{padding:17px}.right-head{padding:17px 17px 13px}.result{padding:15px 17px 20px}.panel-head{min-height:32px}.title{gap:8px}.title .i{width:20px;height:20px}h2{font-size:18px}.text-btn{font-size:13px}.tools{gap:2px}.writing{margin-top:14px}.counter{font-size:12px;padding:7px 12px 11px}textarea{padding:12px 13px}#toneHint{font-size:12px}.run{height:48px}.tone{margin:15px 0}.empty h3{font-size:17px}footer{font-size:12px}.brand{gap:6px}.logo{width:31px;height:31px}.wordmark{font-size:19px}}
+@media(max-width:360px){.hero-art{display:none}.tone-top{flex-wrap:wrap}.mode{padding-inline:7px}.panel-head h2{font-size:16px}.title{gap:6px}}
+@media(min-width:791px) and (max-height:810px){
+ .nav{min-height:60px}.hero{min-height:132px;padding-block:20px}.hero-art{max-width:285px}
+ .lead{margin-top:8px}.pad{padding-block:19px}.right-head{padding-block:19px 15px}
+ .writing{margin-top:14px;min-height:210px}.tone{margin:15px 0}footer{padding-top:14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="lib" aria-hidden="true">
+ <symbol id="pen" viewBox="0 0 24 24"><path d="M13 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M10 14l1-4 8-8 3 3-8 8-4 1Z"/></symbol>
+ <symbol id="spark" viewBox="0 0 24 24"><path d="m10.5 4 1.6 5.4a3.4 3.4 0 0 0 2.5 2.5l5.4 1.6-5.4 1.6a3.4 3.4 0 0 0-2.5 2.5L10.5 23l-1.6-5.4a3.4 3.4 0 0 0-2.5-2.5L1 13.5l5.4-1.6a3.4 3.4 0 0 0 2.5-2.5L10.5 4ZM19 1v6m-3-3h6"/></symbol>
+ <symbol id="load" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Zm0 0v6h6M8 12h8m-8 4h6"/></symbol>
+ <symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.4 9a2.6 2.6 0 1 1 4 2.2c-1 .7-1.4 1-1.4 2.2M12 17h.01"/></symbol>
+ <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="copyicon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+ <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5v6c0 4.1 3.5 8 8.5 10.5 5-2.5 8.5-6.4 8.5-10.5v-6L12 2Z"/><path d="m8.5 12 2.3 2.3 4.9-5"/></symbol>
+ <symbol id="idea" viewBox="0 0 24 24"><path d="M9 17c0-3-4-4-4-8a7 7 0 1 1 14 0c0 4-4 5-4 8ZM9 20h6m-4 2.5h2M12 17v-6m-2-2 2 2 2-2"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+</svg>
+<header><div class="wrap row between nav">
+ <div class="row brand">
+  <svg viewBox="0 0 40 40" class="logo" aria-hidden="true">
+   <rect x="1" y="1" width="38" height="38" rx="12" fill="#5a49cd"/>
+   <path d="m8 28 6-13 13-5-6 9a3 3 0 1 0 2 2l8-8-4 14-14 5 6-7-3-3Z" fill="#fff"/>
+   <path d="m29 4 1.3 3.8L34 9l-3.7 1.2L29 14l-1.3-3.8L24 9l3.7-1.2Z" fill="#ffdc88"/>
+  </svg>
+  <span class="wordmark">拾語</span><span class="product">AI 自傳修飾小幫手</span>
+ </div>
+ <div class="row actions">
+  <div class="row mode">示範模式，未連線 AI</div>
+  <button type="button" class="btn help" id="help" aria-label="使用說明"><svg class="i" aria-hidden="true"><use href="#question"/></svg><span>使用說明</span></button>
+ </div>
+</div></header>
+<main class="wrap">
+ <section class="hero" aria-labelledby="heroTitle">
+  <div>
+   <h1 id="heroTitle">用你的語氣，<span>說你的故事<svg class="underline" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10Q80-4 235 7Q87 1 7 12Z" fill="#f4bc55"/></svg></span></h1>
+   <p class="lead"><span>貼上 50～800 字的自傳或申請動機，</span><span>選擇語氣後按「開始改寫」。</span></p>
+  </div>
+  <svg class="hero-art" viewBox="0 0 370 160" aria-hidden="true">
+   <defs>
+    <linearGradient id="wing" x1=".2" y1=".1" x2=".7" y2=".9"><stop stop-color="#bcb1ff"/><stop offset="1" stop-color="#7362e3"/></linearGradient>
+    <linearGradient id="fold" x2="1" y2=".6"><stop stop-color="#9381fe"/><stop offset="1" stop-color="#5743cc"/></linearGradient>
+   </defs>
+   <path d="M4 130C72 99 96 164 149 129S149 62 133 77C107 105 169 132 224 85" fill="none" stroke="#a092e2" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round"/>
+   <g transform="rotate(7 243 80)">
+    <path d="m223 91 12 46 82-121Z" fill="#4b3cac"/>
+    <path d="m234 137 31-29 52-92Z" fill="#9d8ffa"/>
+    <path d="M169 74 317 16l-94 75Z" fill="url(#wing)"/>
+    <path d="m317 16-82 80 50 33Z" fill="url(#fold)"/>
+    <path d="m223 91 94-75-82 80-1 41Z" fill="#d2caff"/>
+    <path d="m174 73 141-56-92 74" fill="none" stroke="white" stroke-width="1.6" opacity=".8"/>
+    <path d="m236 96 79-78" stroke="white" stroke-width="1.4" opacity=".85"/>
+   </g>
+   <path d="M148 23q1 14 13 15-12 1-13 15-1-14-13-15 12-1 13-15Z" fill="#edaf41"/>
+   <path d="M327 82q1 12 10 13-9 1-10 13-1-12-10-13 9-1 10-13Z" fill="#a28bf3"/>
+   <circle cx="201" cy="26" r="3" fill="#c1b4fb"/><circle cx="92" cy="84" r="3" fill="#c9befb"/>
+   <path d="m173 92 20-7m-8 12 16-6" stroke="#a49ae8" stroke-width="2.4" stroke-linecap="round"/>
+  </svg>
+ </section>
+ <div class="desk">
+  <form class="panel pad" id="editor" novalidate autocomplete="off">
+   <div class="row between panel-head">
+    <div class="row title"><svg class="i" aria-hidden="true"><use href="#pen"/></svg><h2><label for="original">原文</label></h2></div>
+    <div class="row tools">
+     <button type="button" class="btn text-btn fill" id="loadSample"><svg class="i" aria-hidden="true"><use href="#load"/></svg>帶入範例</button>
+     <button type="button" class="btn text-btn clear" id="clear" disabled>清空</button>
+    </div>
+   </div>
+   <div class="writing" id="writing">
+    <textarea id="original" rows="5" placeholder="在這裡貼上你的自傳或申請動機……" aria-describedby="lengthRule wordCount error" spellcheck="false" autocomplete="off"></textarea>
+    <div class="row counter between">
+     <span id="lengthRule">空白與換行不計字數</span>
+     <span id="wordCount"><strong id="count">0</strong> / 800 字</span>
+    </div>
+   </div>
+   <p class="error" id="error" role="alert" hidden></p>
+   <div class="tone">
+    <div class="row between tone-top"><label for="tone">改寫語氣</label><span id="toneHint"></span></div>
+    <div class="choice">
+     <svg class="i tone-icon" aria-hidden="true"><use href="#tune"/></svg>
+     <select id="tone" aria-describedby="toneHint">
+      <option>正式</option><option>親切</option><option>簡潔</option><option>熱情</option><option>謙虛</option><option>自信</option>
+     </select>
+     <svg class="i down" aria-hidden="true"><use href="#down"/></svg>
+    </div>
+   </div>
+   <button class="btn run" type="submit"><svg class="i" aria-hidden="true"><use href="#spark"/></svg>開始改寫</button>
+  </form>
+  <section class="panel" aria-labelledby="resultHeading">
+   <div class="row between panel-head right-head">
+    <div class="row title"><svg class="i" aria-hidden="true"><use href="#spark"/></svg><h2 id="resultHeading">改寫結果</h2></div>
+    <button type="button" class="btn text-btn" id="copy" hidden><svg class="i" aria-hidden="true"><use href="#copyicon"/></svg><span id="copyLabel">複製範例</span></button>
+   </div>
+   <div class="empty" id="empty">
+    <svg class="paper-art" viewBox="0 0 208 157" aria-hidden="true">
+     <ellipse cx="103" cy="139" rx="66" ry="6" fill="#e8e5fb"/>
+     <g transform="rotate(-12 94 83)"><rect x="56" y="26" width="79" height="105" rx="8" fill="#e2dcff" stroke="#bfb3f7" stroke-width="1.5"/></g>
+     <g transform="rotate(6 108 80)">
+      <path d="M73 20h56l20 21v79q0 9-9 9H73q-9 0-9-9V29q0-9 9-9Z" fill="white" stroke="#9886e7" stroke-width="2"/>
+      <path d="M129 20v14q0 7 7 7h13" fill="#e1dcff" stroke="#9886e7" stroke-linejoin="round" stroke-width="2"/>
+      <path d="M81 47h23" stroke="#9988e7" stroke-width="6" stroke-linecap="round"/>
+      <path d="M81 63h50m-50 13h41M81 89h26" stroke="#d4cbfa" stroke-width="4.4" stroke-linecap="round"/>
+      <path d="M82 110q17-18 10-4t9-3q-3 8 9 3" stroke="#8975da" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+     </g>
+     <g transform="rotate(37 146 94)">
+      <rect x="138" y="46" width="16" height="76" rx="3" fill="#7560dd"/>
+      <path d="M140 46h6v76h-6Z" fill="#a694fa"/>
+      <path d="M138 55v-6a8 8 0 0 1 16 0v6Z" fill="#ffcc73"/>
+      <path d="M138 56h16" stroke="#5241a5" stroke-width="3"/>
+      <path d="m138 120 8 18 8-18Z" fill="#ffd598"/><path d="m143 132 3 7 3-7Z" fill="#372975"/>
+     </g>
+     <path d="M46 14q.5 14 13 15-12.5 1-13 15-1-14-13-15 12-1 13-15Z" fill="#a492f7"/>
+     <path d="M165 12q1 11 11 12-10 1-11 12-1-11-11-12 10-1 11-12Z" fill="#f3b541"/>
+     <circle cx="28" cy="91" r="3.7" fill="#c8bcfa"/><circle cx="181" cy="103" r="3.6" fill="#f6cb7b"/>
+    </svg>
+    <h3>看看另一種寫法</h3>
+    <p>選好語氣後，這裡會顯示一篇改寫範例<br>和 3 條修改建議。</p>
+    <button type="button" id="quick" class="example-link">直接試用範例<svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
+   </div>
+   <div class="result" id="result" hidden tabindex="-1">
+    <div class="row between result-meta"><span class="tag" id="resultTone"></span><span id="resultLength"></span></div>
+    <p id="notice" hidden>這是內建範例的改寫，沒有改寫你輸入的文字。</p>
+    <p id="bodyText"></p>
+    <details class="source" id="source" hidden><summary>對照範例原文</summary><p id="sourceText"></p></details>
+    <p class="review">送出前請再自己讀一遍。</p>
+    <div class="advice"><h3 class="row"><svg class="i" aria-hidden="true"><use href="#idea"/></svg>修改建議</h3><ol id="ideas"></ol></div>
+   </div>
+  </section>
+ </div>
+ <p class="sr-only" role="status" id="status"></p>
+</main>
+<footer class="wrap"><span class="row"><svg class="i" aria-hidden="true"><use href="#shield"/></svg>輸入只在此頁面檢查，不會上傳或儲存。</span><span class="stamp">拾語　/　AI 自傳修飾小幫手</span></footer>
+<dialog id="manual" aria-labelledby="manualTitle">
+ <h2 id="manualTitle">如何體驗改寫？</h2>
+ <ol>
+  <li>按「帶入範例」，或貼上 50～800 字的自傳或申請動機。空白與換行不計。</li>
+  <li>挑一種語氣，按「開始改寫」，查看改寫範例與 3 條建議。</li>
+  <li>切換語氣，即可比較同一段經歷的不同寫法。</li>
+ </ol>
+ <p><strong>示範模式，未連線 AI。</strong>這裡會檢查你輸入的字數，結果使用固定的虛構校園經歷。若要改寫自己的文章，請使用本機 Gradio 版。</p>
+ <button class="btn run" id="closeHelp" type="button">我知道了</button>
+</dialog>
+<dialog id="replace" aria-labelledby="replaceTitle">
+ <h2 id="replaceTitle">要換成範例原文嗎？</h2>
+ <p>目前輸入的內容會被取代。若要保留，請先自行複製。</p>
+ <div class="row dialog-btns"><button type="button" class="btn cancel" id="cancelReplace">取消</button><button type="button" class="btn run" id="acceptReplace">換成範例</button></div>
+</dialog>
+<script>
+"use strict";
+// 六種語氣只改變表達方式。所有範例都取自同一份虛構原稿。
+const originalSample = "大二時我幫忙辦系上的迎新，負責報到。那時候大家用紙本名單找名字，常常要翻好幾頁，新生也不知道該排哪一隊。我和兩位同學做了一個可以查組別的網頁，也做了 QR Code 貼在入口。活動那天，新生掃一下就知道要去哪裡。我想繼續學網頁設計，做出大家真的會用的東西。";
+const examples = {
+  "正式": {
+    hint: "條理清楚，適合書面申請",
+    text: "大二擔任系上迎新活動的報到人員時，我發現紙本名單查找不易，新生也難以確認報到隊伍。\n\n為改善流程，我與兩位同學製作了組別查詢網頁，並在入口張貼 QR Code，讓新生掃碼即可確認所屬組別。這次經驗讓我決定深入學習網頁設計，從使用者的實際需求出發。",
+    tips: ["開頭交代負責的工作，讓讀者知道你觀察問題的位置。","將「翻好幾頁」整理為「紙本名單查找不易」，再接續說明做法。","保留「與兩位同學」的分工資訊，清楚交代團隊貢獻。"]
+  },
+  "親切": {
+    hint: "自然好讀，像在分享經驗",
+    text: "大二幫忙系上迎新時，我一邊翻著厚厚的名單，一邊想，如果新生到了門口就知道該排哪一隊，報到是不是會輕鬆一點？\n\n我和兩位同學做了一個小網頁，把 QR Code 貼在入口。當天，新生拿起手機掃一下，就能找到自己的組別。這也是我想繼續學網頁設計的原因，讓人少一點手忙腳亂。",
+    tips: ["從翻名單的動作寫起，讓讀者跟著你走進報到現場。","用一個簡短的問句，帶出你為什麼想改變報到方式。","以新生的感受收尾，讓學習動機更貼近日常。"]
+  },
+  "簡潔": {
+    hint: "精簡字句，保留關鍵行動",
+    text: "大二負責系上迎新報到時，我發現紙本名單難查，新生不清楚該排哪一隊。我與兩位同學製作查詢網頁，讓新生在入口掃碼確認組別。這次經驗促使我繼續學習網頁設計，解決日常問題。",
+    tips: ["合併活動背景與報到職責，省去重複的時間描述。","以「在入口掃碼確認組別」概括操作步驟。","保留問題、做法和學習動機，刪去不影響理解的口頭語。"]
+  },
+  "熱情": {
+    hint: "強調投入過程與期待",
+    text: "一張貼在入口的 QR Code，讓我看見了網頁設計的魅力！大二負責系上迎新報到時，我發現大家忙著翻名單，新生卻還在找隊伍。\n\n我和兩位同學把組別查詢做成網頁。看到新生在入口掃碼、確認組別，我更想繼續學下去，找出生活裡下一個值得動手解決的問題。",
+    tips: ["從最有印象的物件切入，再回頭交代場景。","把興奮感放在新生實際使用網頁的那一刻。","留一個驚嘆號就好，讓具體行動傳達投入程度。"]
+  },
+  "謙虛": {
+    hint: "重視合作，寫出學習收穫",
+    text: "大二協助系上迎新報到時，我注意到紙本名單查找費時，新生也不容易找到自己的隊伍。能和兩位同學一起製作組別查詢網頁，讓我有機會把所學用在報到現場。\n\n活動當天，新生可以在入口掃碼查詢組別。這次合作提醒我，設計網頁前要先了解使用者遇到的困難，這也是我希望繼續學習的方向。",
+    tips: ["明確寫出自己觀察到的問題，避免過度淡化個人貢獻。","用「一起製作」交代合作關係，保留團隊的功勞。","用具體的學習體會取代「我還有很多不足」等籠統說法。"]
+  },
+  "自信": {
+    hint: "凸顯你的判斷、能力與行動",
+    text: "我能從現場的使用需求找出改善流程的機會。大二負責系上迎新報到時，我發現紙本名單查找不便，讓新生難以確認隊伍。\n\n我與兩位同學將組別查詢搬上網頁，並在入口張貼 QR Code，讓新生掃碼就能確認組別。這段經歷讓我確立了學習方向，持續精進網頁設計，把觀察到的需求做成實用的工具。",
+    tips: ["先寫出想呈現的能力，接著用迎新報到的經驗佐證。","以「發現」「製作」等動詞寫出具體行動。","以實際的掃碼查詢功能說明成果，避免加入未量測的效率數字。"]
+  }
+};
+const $ = id => document.getElementById(id);
+const input = $("original"), tone = $("tone");
+const countChars = text => Array.from(text).filter(c => !/[\p{White_Space}\u001c-\u001f]/u.test(c)).length;
+const hasTone = () => Object.prototype.hasOwnProperty.call(examples,tone.value);
+let copyTimer, previewAfterReplace = false;
+function clearFeedback(){
+  $("error").hidden=true;
+  $("error").textContent="";
+  input.removeAttribute("aria-invalid");
+  tone.removeAttribute("aria-invalid");
+  $("writing").classList.remove("invalid");
+}
+function resetCopy(){
+  clearTimeout(copyTimer);
+  $("copyLabel").textContent="複製範例";
+}
+function updateInput(){
+  const n=countChars(input.value);
+  $("count").textContent=n;
+  $("wordCount").classList.toggle("over",n>800);
+  $("clear").disabled=!input.value;
+  clearFeedback();
+  $("result").hidden=true;
+  $("copy").hidden=true;
+  $("empty").hidden=false;
+  $("status").textContent="";
+  $("source").open=false;
+  resetCopy();
+}
+function showError(message, field){
+  $("error").textContent=message;
+  $("error").hidden=false;
+  field.setAttribute("aria-invalid","true");
+  $("writing").classList.toggle("invalid",field===input);
+  field.focus();
+}
+function present(move=false){
+  clearFeedback();
+  resetCopy();
+  const n=countChars(input.value);
+  let problem="";
+  if(n===0) problem="請先貼上自傳內容。";
+  else if(n<50) problem="內容太短，請至少寫 50 字。";
+  else if(n>800) problem="內容太長，請在 800 字以內。";
+  if(problem || !hasTone()){
+    $("result").hidden=true;
+    $("copy").hidden=true;
+    $("empty").hidden=false;
+    showError(problem || "請選擇語氣。",problem?input:tone);
+    return;
+  }
+  const sample=examples[tone.value], custom=input.value.trim()!==originalSample;
+  $("empty").hidden=true;
+  $("notice").hidden=!custom;
+  $("source").hidden=!custom;
+  $("sourceText").textContent=originalSample;
+  $("resultTone").textContent=tone.value+"語氣 · 示範";
+  $("resultLength").textContent="範例共 "+countChars(sample.text)+" 字";
+  $("bodyText").textContent=sample.text;
+  $("ideas").replaceChildren(...sample.tips.map(t=>{
+    const li=document.createElement("li");
+    li.textContent=t;
+    return li;
+  }));
+  $("result").hidden=false;
+  $("copy").hidden=false;
+  $("status").textContent="已顯示"+tone.value+"語氣的固定範例與三條修改建議。";
+  if(move && matchMedia("(max-width: 790px)").matches){
+    $("result").focus({preventScroll:true});
+    $("resultHeading").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+  }
+}
+function loadExample(run){
+  input.value=originalSample;
+  updateInput();
+  input.scrollTop=0;
+  if(run)present(true);
+  else $("status").textContent="已帶入範例原文，請選擇語氣後按開始改寫。";
+}
+function askToReplace(run){
+  if(input.value.trim() && input.value.trim()!==originalSample){
+    previewAfterReplace=run;
+    $("replace").showModal();
+  }else loadExample(run);
+}
+function changeTone(){
+  $("toneHint").textContent=hasTone()?examples[tone.value].hint:"請選擇語氣。";
+  if(!$("result").hidden) present();
+  else if(tone.hasAttribute("aria-invalid") && hasTone()) clearFeedback();
+}
+$("editor").addEventListener("submit",event=>{event.preventDefault();present(true)});
+input.addEventListener("input",updateInput);
+tone.addEventListener("change",changeTone);
+$("clear").addEventListener("click",()=>{input.value="";updateInput();input.focus()});
+$("loadSample").addEventListener("click",()=>askToReplace(false));
+$("quick").addEventListener("click",()=>askToReplace(true));
+$("cancelReplace").addEventListener("click",()=>$("replace").close());
+$("acceptReplace").addEventListener("click",()=>{$("replace").close();loadExample(previewAfterReplace)});
+$("help").addEventListener("click",()=>$("manual").showModal());
+$("closeHelp").addEventListener("click",()=>$("manual").close());
+$("copy").addEventListener("click",async()=>{
+  let copied=false;
+  const value=$("bodyText").textContent;
+  try{await navigator.clipboard.writeText(value);copied=true}
+  catch{
+    const selection=window.getSelection(), range=document.createRange();
+    range.selectNodeContents($("bodyText"));selection.removeAllRanges();selection.addRange(range);
+    try{copied=document.execCommand("copy")}catch{copied=false}
+    if(copied)selection.removeAllRanges();
+  }
+  if($("bodyText").textContent!==value || $("result").hidden)return;
+  const msg=copied?"已複製":"請手動複製";
+  $("copyLabel").textContent=msg;
+  $("status").textContent=msg;
+  clearTimeout(copyTimer);
+  copyTimer=setTimeout(resetCopy,2200);
+});
+updateInput();
+changeTone();
+</script>
+</body>
+</html>
