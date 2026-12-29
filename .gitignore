@@ -1,0 +1,22 @@
+# Local credentials
+.env
+.env.*
+*.env
+*.pem
+*.key
+
+# Python and Gradio
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.gradio/
+flagged/
+*.log
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
