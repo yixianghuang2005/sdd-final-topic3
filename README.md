@@ -28,3 +28,15 @@ python -m venv .venv
 ```
 
 線上模式會把文章和選定的語氣送往 Groq 的 `openai/gpt-oss-20b` 模型。測試時建議使用虛構內容，避免輸入個人聯絡資訊。
+
+## 系統架構
+
+| 檔案 | 職責 |
+| --- | --- |
+| `config.py` | 設定：語氣清單、字數上下限、建議條數、模型名稱 |
+| `ai_client.py` | AI 呼叫：讀取 API key、組指令、呼叫 Groq，並提供假 AI |
+| `service.py` | 應用邏輯：輸入檢查、字數計算、解析 AI 回覆、產生訊息 |
+| `ui.py` | 介面：Gradio 畫面 |
+| `requirements.txt` | 列出需要的 Python 套件 |
+| `.gitignore` | 排除 `.env` 等不該提交的檔案 |
+| `README.md` | 專案與執行說明 |
