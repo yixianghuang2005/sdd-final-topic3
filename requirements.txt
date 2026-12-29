@@ -1,0 +1,5 @@
+gradio==6.34.0
+groq==1.7.0
+httpx[socks]>=0.27,<1
+python-dotenv==1.2.5
+pytest>=8,<10
