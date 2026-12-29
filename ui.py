@@ -28,6 +28,8 @@ def create_app(ai):
         return message, body, suggestions
 
     with gr.Blocks(title=TITLE, analytics_enabled=False) as app:
+        gr.Markdown(f"請貼上 {MIN_LENGTH}～{MAX_LENGTH} 字的自傳或申請動機，選擇語氣後按「開始改寫」。")
+        
         with gr.Row(elem_id="heading"):
             gr.Markdown(f"# {TITLE}", scale=3)
             mode = "離線示範 · 假 AI" if ai is fake_ai else "Groq · 線上改寫"
